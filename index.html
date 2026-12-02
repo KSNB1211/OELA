@@ -1,195 +1,137 @@
-<!doctype html>
-<html lang="ko">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="OELA — Our E-sport League Association 공식 선수 기록 및 대회 규정">
-  <title>OELA — Our E-sport League Association</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="OELA Home">
-      <span class="brand-mark">O</span>
-      <span><b id="brand-short">OELA</b><small id="brand-full">Our E-sport League Association</small></span>
-    </a>
-    <nav>
-      <a href="#home">HOME</a>
-      <a href="#records">RECORDS</a>
-      <a href="#regulations">REGULATIONS</a>
-      <button class="admin-link" id="adminOpen">ADMIN</button>
-    </nav>
-  </header>
-
-  <main>
-    <section id="home" class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">OFFICIAL COMPETITIONS &amp; RECORDS</p>
-        <h1 id="heroTitle">OUR E-SPORT<br>LEAGUE ASSOCIATION</h1>
-        <p id="heroSeason" class="season">2025–26 SEASON</p>
-        <p id="heroDescription" class="hero-description">OELA가 주관하는 대회의 공식 선수 기록과 규정을 한곳에서 확인하세요.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#records">선수 기록 보기</a>
-          <a class="button secondary" href="#regulations">공식 규정 보기</a>
-        </div>
-      </div>
-      <div class="hero-badge" aria-hidden="true">
-        <span id="heroBadgeShort">OELA</span>
-        <small>OFFICIAL</small>
-      </div>
-    </section>
-
-    <section class="section competitions">
-      <div class="section-heading">
-        <div><p class="eyebrow">OELA</p><h2>Current Competitions</h2></div>
-        <span class="section-number">01</span>
-      </div>
-      <div id="competitionGrid" class="competition-grid"></div>
-    </section>
-
-    <section id="records" class="section">
-      <div class="section-heading">
-        <div><p class="eyebrow">PLAYER STATISTICS</p><h2>Records</h2></div>
-        <span class="section-number">02</span>
-      </div>
-      <div class="toolbar">
-        <div id="recordCompetitionTabs" class="tabs"></div>
-        <select id="recordSeason" aria-label="기록 시즌"></select>
-      </div>
-      <div class="record-tabs" id="recordTypeTabs">
-        <button class="active" data-type="goals">득점</button>
-        <button data-type="assists">어시스트</button>
-        <button data-type="yellow_cards">옐로카드</button>
-        <button data-type="red_cards">레드카드</button>
-      </div>
-      <div id="recordsTable" class="table-wrap"></div>
-    </section>
-
-    <section id="regulations" class="section regulations-section">
-      <div class="section-heading">
-        <div><p class="eyebrow">OFFICIAL DOCUMENTS</p><h2>Regulations</h2></div>
-        <span class="section-number">03</span>
-      </div>
-      <div class="toolbar">
-        <div id="regCompetitionTabs" class="tabs"></div>
-        <select id="regSeason" aria-label="규정 시즌"></select>
-      </div>
-      <div class="reg-search">
-        <input id="regSearch" type="search" placeholder="규정 검색…" aria-label="규정 검색">
-      </div>
-      <div id="regulationsList" class="regulations-list"></div>
-    </section>
-  </main>
-
-  <footer>
-    <div><b id="footerShort">OELA</b><span id="footerFull">Our E-sport League Association</span></div>
-    <small>Official Competition &amp; Records Archive</small>
-  </footer>
-
-  <div id="adminModal" class="modal hidden" aria-hidden="true">
-    <div class="modal-panel">
-      <button class="close" id="adminClose" aria-label="닫기">×</button>
-
-      <div id="loginView">
-        <p class="eyebrow">OELA ADMIN</p>
-        <h2>관리자 로그인</h2>
-        <p class="modal-note">관리자 계정으로 로그인해야 사이트 데이터를 수정할 수 있습니다.</p>
-        <form id="loginForm" class="admin-form">
-          <label>이메일<input id="loginEmail" type="email" autocomplete="username" required></label>
-          <label>비밀번호<input id="loginPassword" type="password" autocomplete="current-password" required></label>
-          <button class="button primary" type="submit">로그인</button>
-        </form>
-        <p id="loginMessage" class="admin-message"></p>
-      </div>
-
-      <div id="adminView" class="hidden">
-        <div class="admin-top">
-          <div><p class="eyebrow">OELA ADMIN</p><h2>사이트 관리</h2></div>
-          <button class="button secondary" id="logoutButton">로그아웃</button>
-        </div>
-
-        <div class="admin-section">
-          <h3>사이트 기본 설정</h3>
-          <form id="settingsForm" class="admin-grid">
-            <label>협회 약칭<input id="adminShort" required></label>
-            <label>협회 정식명칭<input id="adminFull" required></label>
-            <label>홈페이지 제목<input id="adminTitle" required></label>
-            <label>현재 시즌<input id="adminSeason" required placeholder="2025–26"></label>
-            <label class="wide">홈페이지 설명<input id="adminDescription"></label>
-            <div class="wide"><button class="button primary" type="submit">설정 저장</button></div>
-          </form>
-        </div>
-
-        <div class="admin-section">
-          <div class="admin-section-heading"><h3>대회 관리</h3><span>Competition</span></div>
-          <form id="competitionForm" class="admin-grid">
-            <label>코드<input id="compCode" placeholder="FPL" required></label>
-            <label>정식명칭<input id="compName" placeholder="FC Mobile Premier League" required></label>
-            <label>ID<input id="compId" placeholder="fpl" required></label>
-            <div class="admin-actions wide">
-              <button class="button primary" type="submit">대회 추가</button>
-              <button class="button secondary" type="button" id="reloadAdmin">새로고침</button>
-            </div>
-          </form>
-          <div id="competitionAdminList" class="admin-list"></div>
-        </div>
-
-        <div class="admin-section">
-          <div class="admin-section-heading"><h3>시즌 관리</h3><span>Season</span></div>
-          <form id="seasonForm" class="admin-grid">
-            <label>대회<select id="seasonComp"></select></label>
-            <label>시즌명<input id="seasonName" placeholder="2026–27" required></label>
-            <div class="wide"><button class="button primary" type="submit">시즌 추가</button></div>
-          </form>
-          <div id="seasonAdminList" class="admin-list"></div>
-        </div>
-
-        <div class="admin-section">
-          <div class="admin-section-heading"><h3>선수 기록</h3><span>Player Records</span></div>
-          <form id="recordForm" class="admin-grid">
-            <label>대회<select id="recordComp"></select></label>
-            <label>시즌<select id="recordSeasonAdmin"></select></label>
-            <label>선수<input id="recordPlayer" required></label>
-            <label>팀<input id="recordTeam" required></label>
-            <label>득점<input id="recordGoals" type="number" min="0" value="0" required></label>
-            <label>어시스트<input id="recordAssists" type="number" min="0" value="0" required></label>
-            <label>옐로카드<input id="recordYellow" type="number" min="0" value="0" required></label>
-            <label>레드카드<input id="recordRed" type="number" min="0" value="0" required></label>
-            <div class="admin-actions wide">
-              <button class="button primary" type="submit">기록 저장</button>
-              <button class="button secondary" type="button" id="clearRecordForm">입력 초기화</button>
-            </div>
-          </form>
-          <div id="recordAdminList" class="admin-list"></div>
-        </div>
-
-        <div class="admin-section">
-          <div class="admin-section-heading"><h3>규정 관리</h3><span>Regulations</span></div>
-          <form id="regulationForm" class="admin-grid">
-            <label>대회<select id="regCompAdmin"></select></label>
-            <label>시즌<select id="regSeasonAdmin"></select></label>
-            <label class="wide">장/절 제목<input id="regTitle" placeholder="제1장 총칙" required></label>
-            <label class="wide">규정 내용<textarea id="regBody" rows="8" required></textarea></label>
-            <div class="admin-actions wide">
-              <button class="button primary" type="submit">규정 저장</button>
-              <button class="button secondary" type="button" id="clearRegForm">입력 초기화</button>
-            </div>
-          </form>
-          <div id="regulationAdminList" class="admin-list"></div>
-        </div>
-
-        <p id="adminMessage" class="admin-message"></p>
-      </div>
-    </div>
-  </div>
-
-  <div id="toast" class="toast hidden"></div>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OELA</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#12182b;--mu:#5b6478;--ac:#2f6bff;--ln:#e1e6f0;--r:#e5484d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f1d;--card:#131a2e;--tx:#e9edf8;--mu:#97a1ba;--ac:#5b8cff;--ln:#232c47}}
+:root[data-theme="dark"]{--bg:#0b0f1d;--card:#131a2e;--tx:#e9edf8;--mu:#97a1ba;--ac:#5b8cff;--ln:#232c47;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 system-ui,-apple-system,"Noto Sans KR",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--card);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;flex-wrap:wrap}
+.lg{display:flex;gap:10px;align-items:center;color:inherit;text-decoration:none}.lg i{background:var(--ac);color:#fff;font-style:normal;font-weight:800;width:34px;height:34px;border-radius:9px;display:grid;place-items:center}
+.lg span{display:flex;flex-direction:column;line-height:1.2}.lg small{color:var(--mu);font-size:11px}
+nav{display:flex;gap:14px;align-items:center;font-size:13px;font-weight:600;letter-spacing:.05em}nav a,nav button{color:var(--mu);text-decoration:none;background:none;border:0;font:inherit;cursor:pointer;padding:0}nav a:hover,nav button:hover{color:var(--ac)}
+main{max-width:960px;margin:auto;padding:0 16px 40px}section{padding-top:36px}
+.hero{padding:48px 0 12px}.eb{color:var(--ac);font-size:12px;font-weight:700;letter-spacing:.14em}
+h1{font-size:clamp(28px,6vw,46px);line-height:1.1;margin:8px 0 12px;letter-spacing:-.01em}h2{margin:0;font-size:22px}h3{margin:0 0 6px;font-size:17px}h4{margin:16px 0 6px}
+.sh{display:flex;gap:12px;align-items:center;margin-bottom:14px}.sh i{font-style:normal;font-weight:800;font-size:30px;color:var(--ln)}.sh small{color:var(--ac);font-weight:700;letter-spacing:.1em;font-size:11px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:12px}.k{cursor:pointer}.k:hover{border-color:var(--ac)}.off{opacity:.65}
+.card p{margin:6px 0 0}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.g .card{margin:0}
+.bd{display:inline-block;font-size:11px;font-weight:700;padding:1px 9px;border-radius:10px;border:1px solid var(--ln);color:var(--mu);margin-right:4px;letter-spacing:.04em}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px;text-align:center;border-bottom:1px solid var(--ln);white-space:nowrap}th{color:var(--mu);font-weight:600}td.l,th.l{text-align:left}
+.mu{color:var(--mu)}.empty{color:var(--mu);padding:18px;text-align:center}
+.m{display:flex;align-items:center;gap:8px}.m .t{flex:1}.m .t:first-child{text-align:right}.m b{min-width:54px;text-align:center}
+.br{display:flex;gap:14px;overflow-x:auto}.col{min-width:170px;flex:1}.col h3{font-size:13px;color:var(--mu)}.bm{border:1px solid var(--ln);border-radius:8px;padding:6px 8px;margin-bottom:10px;font-size:14px}.bm div{display:flex;justify-content:space-between}
+.tabs{display:flex;gap:6px;margin:8px 0;overflow-x:auto}.tabs button{border:1px solid var(--ln);background:var(--card);color:var(--tx);padding:7px 16px;border-radius:20px;cursor:pointer;font:inherit}.tabs button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+input,select,textarea{font:inherit;padding:8px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--tx);max-width:100%;box-sizing:border-box}textarea{width:100%}
+label{display:block;font-size:12px;margin-top:8px;color:var(--mu)}
+.a{display:inline-block;font:inherit;padding:9px 16px;border-radius:10px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer;text-decoration:none}.a.o{background:none;color:var(--ac)}
+button.x{background:none;border:0;color:var(--r);cursor:pointer;font-size:16px}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;align-items:center}.sp{justify-content:space-between}
+details>summary{cursor:pointer}details.card p{border-top:1px solid var(--ln);padding-top:8px}
+footer{text-align:center;color:var(--mu);font-size:12px;padding:24px 16px}
+#adm{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;display:none;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px calc(env(safe-area-inset-bottom,0px) + 30px)}
+#adm .in{max-width:760px;margin:auto}
+#dlg{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#0006;z-index:40;padding:16px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));display:none;color:#fff;padding:10px 16px;border-radius:10px;z-index:50;max-width:90%}
+</style></head><body>
+<div id="app"></div><div id="adm"></div><div id="dlg"></div><div id="toast"></div>
+<script>
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=i=>document.getElementById(i),$v=i=>$(i).value;
+const SNAP={"comps":[{"code":"KINGS","desc":"OELA가 준비한 최상위 대회로 26-2시즌부터 시작되었습니다. Super-cup은 이벤트성 대회로 본 대회와 관련이 없습니다.","held":"","id":"kings","kind":"cup","names":[{"from":"26-2","name":"Kings-cup"}],"parent":"","since":"26-2","tag":"최상위 대회","until":""},{"code":"FPL","desc":"23-24시즌부터 시작된 OELA 산하의 리그입니다.","held":"","id":"fpl","kind":"league","names":[{"from":"23-24","name":"KB리그"},{"from":"24-25","name":"KPL"},{"from":"25-26","name":"FPL"}],"parent":"","since":"23-24","tag":"","until":""},{"code":"KSL","desc":"FPL의 하부리그로, 24-25시즌에 단 한 번 개최되었습니다.","held":"24-25시즌 (처음이자 마지막)","id":"ksl","kind":"league","names":[{"from":"24-25","name":"KSL"}],"parent":"fpl","since":"24-25","tag":"","until":"24-25"},{"code":"OELA-CUP","desc":"FPL의 리그컵으로 OELA 산하 대회입니다. 이름 그대로 OELA 뒤에 cup을 붙였습니다.","held":"","id":"oelacup","kind":"cup","names":[{"from":"23-24","name":"KPFA-cup"},{"from":"24-25","name":"OEFA-cup"},{"from":"25-26","name":"OEA-cup"},{"from":"26-2","name":"OELA-cup"}],"parent":"fpl","since":"23-24","tag":"리그컵","until":""},{"code":"SUPER","desc":"전 시즌 FPL 우승팀과 OELA-cup 우승팀이 맞붙는 대회입니다.","held":"매 시즌 시작 전","id":"super","kind":"cup","names":[{"from":"26-1","name":"Super-cup"}],"parent":"fpl","since":"26-1","tag":"이벤트성 공식대회","until":""},{"code":"FCL","desc":"26-1시즌부터 시작된 OELA 산하의 리그입니다.","held":"","id":"fcl","kind":"league","names":[{"from":"26-1","name":"FCL"}],"parent":"","since":"26-1","tag":"","until":""},{"code":"KTL","desc":"FCL의 리그컵으로 26-2시즌부터 시작되었습니다.","held":"","id":"ktl","kind":"cup","names":[{"from":"26-2","name":"KTL"}],"parent":"fcl","since":"26-2","tag":"리그컵","until":""},{"code":"GES","desc":"OELA 산하의 비공식 추석 토너먼트 대회로, OELA-cup의 전신입니다.","held":"23시즌, 24시즌, 26시즌","id":"ges","kind":"cup","names":[{"from":"23-24","name":"GES-cup"}],"parent":"oelacup","since":"23-24","tag":"비공식","until":""},{"code":"NEG","desc":"OELA 산하의 비공식 설날 대회로, 올림픽이나 아시안게임처럼 여러 종목을 겨룹니다.","held":"23시즌, 24시즌","id":"neg","kind":"event","names":[{"from":"23-24","name":"NEG-cup"}],"parent":"","since":"23-24","tag":"비공식","until":"24-25"}],"matches":[],"org":{"abbr":"OELA","desc":"OELA가 주관하는 대회의 공식 선수 기록과 규정을 한곳에서 확인하세요.","full":"Our E-sport League Association","names":[{"from":"23-24","name":"KP-FiFA"},{"from":"24-25","name":"OEFA"},{"from":"25-26","name":"OEA"},{"from":"26-2","name":"OELA"}],"season":"26-2","title":"OUR E-SPORT LEAGUE ASSOCIATION"},"recs":[{"a":7,"c":"fpl","g":10,"id":"m0","p":"존슨","r":0,"s":"26-2","team":"모하메드쿠두스","y":0},{"a":2,"c":"fpl","g":9,"id":"m1","p":"쇨로트","r":0,"s":"26-2","team":"YSNT","y":0},{"a":7,"c":"fpl","g":7,"id":"m2","p":"알바레스","r":0,"s":"26-2","team":"YSNT","y":0},{"a":3,"c":"fpl","g":5,"id":"m3","p":"호나우두","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":4,"c":"fpl","g":4,"id":"m4","p":"손흥민","r":0,"s":"26-2","team":"모하메드쿠두스","y":0},{"a":0,"c":"fpl","g":4,"id":"m5","p":"요케레스","r":0,"s":"26-2","team":"KSNB","y":0},{"a":0,"c":"fpl","g":4,"id":"m6","p":"홀란","r":0,"s":"26-2","team":"안덤","y":0},{"a":2,"c":"fpl","g":3,"id":"m7","p":"라울","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":2,"c":"fpl","g":3,"id":"m8","p":"윌프리드 자하","r":0,"s":"26-2","team":"KSNB","y":0},{"a":0,"c":"fpl","g":2,"id":"m9","p":"드로그바","r":0,"s":"26-2","team":"KSNB","y":0},{"a":0,"c":"fpl","g":2,"id":"m10","p":"로메로","r":0,"s":"26-2","team":"모하메드쿠두스","y":0},{"a":2,"c":"fpl","g":2,"id":"m11","p":"마무시","r":0,"s":"26-2","team":"안덤","y":0},{"a":1,"c":"fpl","g":2,"id":"m12","p":"모드리치","r":0,"s":"26-2","team":"모하메드쿠두스","y":0},{"a":1,"c":"fpl","g":2,"id":"m13","p":"유상철","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":3,"c":"fpl","g":2,"id":"m14","p":"코케","r":0,"s":"26-2","team":"YSNT","y":0},{"a":0,"c":"fpl","g":2,"id":"m15","p":"토날리","r":0,"s":"26-2","team":"모하메드쿠두스","y":0},{"a":0,"c":"fpl","g":2,"id":"m16","p":"파머","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":0,"c":"fpl","g":2,"id":"m17","p":"파블로비치","r":0,"s":"26-2","team":"안덤","y":0},{"a":0,"c":"fpl","g":2,"id":"m18","p":"포돌스키","r":0,"s":"26-2","team":"안덤","y":0},{"a":0,"c":"fpl","g":1,"id":"m19","p":"랑글레","r":0,"s":"26-2","team":"YSNT","y":0},{"a":0,"c":"fpl","g":1,"id":"m20","p":"레앙","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":2,"c":"fpl","g":1,"id":"m21","p":"로드리","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":1,"c":"fpl","g":1,"id":"m22","p":"루이스","r":0,"s":"26-2","team":"KSNB","y":0},{"a":1,"c":"fpl","g":1,"id":"m23","p":"무시알라","r":0,"s":"26-2","team":"안덤","y":0},{"a":1,"c":"fpl","g":1,"id":"m24","p":"박지성","r":0,"s":"26-2","team":"KSNB","y":0},{"a":0,"c":"fpl","g":1,"id":"m25","p":"부스케츠","r":0,"s":"26-2","team":"KSNB","y":0},{"a":1,"c":"fpl","g":1,"id":"m26","p":"설기현","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":1,"c":"fpl","g":1,"id":"m27","p":"앙리","r":0,"s":"26-2","team":"KSNB","y":0},{"a":1,"c":"fpl","g":1,"id":"m28","p":"어바인","r":0,"s":"26-2","team":"KSNB","y":0},{"a":2,"c":"fpl","g":1,"id":"m29","p":"올리세","r":0,"s":"26-2","team":"안덤","y":0},{"a":0,"c":"fpl","g":1,"id":"m30","p":"음바페","r":0,"s":"26-2","team":"KSNB","y":0},{"a":2,"c":"fpl","g":1,"id":"m31","p":"이강인","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":0,"c":"fpl","g":1,"id":"m32","p":"지놀라","r":0,"s":"26-2","team":"KSNB","y":0},{"a":0,"c":"fpl","g":1,"id":"m33","p":"판데펜","r":0,"s":"26-2","team":"모하메드쿠두스","y":0},{"a":1,"c":"fpl","g":1,"id":"m34","p":"하피냐","r":0,"s":"26-2","team":"안덤","y":0},{"a":1,"c":"fpl","g":1,"id":"m35","p":"해리 케인","r":0,"s":"26-2","team":"안덤","y":0},{"a":1,"c":"fpl","g":1,"id":"m36","p":"호날두","r":0,"s":"26-2","team":"KSNB","y":0},{"a":4,"c":"fpl","g":0,"id":"m37","p":"도쿠","r":0,"s":"26-2","team":"안덤","y":0},{"a":3,"c":"fpl","g":0,"id":"m38","p":"우도기에","r":0,"s":"26-2","team":"모하메드쿠두스","y":0},{"a":2,"c":"fpl","g":0,"id":"m39","p":"라이스","r":0,"s":"26-2","team":"KSNB","y":0},{"a":2,"c":"fpl","g":0,"id":"m40","p":"시메오네","r":0,"s":"26-2","team":"YSNT","y":0},{"a":2,"c":"fpl","g":0,"id":"m41","p":"야말","r":0,"s":"26-2","team":"안덤","y":0},{"a":2,"c":"fpl","g":0,"id":"m42","p":"하랄드손","r":0,"s":"26-2","team":"KSNB","y":0},{"a":1,"c":"fpl","g":0,"id":"m43","p":"라이머","r":0,"s":"26-2","team":"안덤","y":0},{"a":1,"c":"fpl","g":0,"id":"m44","p":"사카","r":0,"s":"26-2","team":"KSNB","y":0},{"a":1,"c":"fpl","g":0,"id":"m45","p":"양민혁","r":0,"s":"26-2","team":"KSNB","y":0},{"a":1,"c":"fpl","g":0,"id":"m46","p":"에제","r":0,"s":"26-2","team":"KSNB","y":0},{"a":1,"c":"fpl","g":0,"id":"m47","p":"에키티케","r":0,"s":"26-2","team":"YSNT","y":0},{"a":1,"c":"fpl","g":0,"id":"m48","p":"카르도주","r":0,"s":"26-2","team":"YSNT","y":0},{"a":1,"c":"oelacup","g":4,"id":"m49","p":"손흥민","r":0,"s":"26-2","team":"모하메드쿠두스","y":0},{"a":0,"c":"oelacup","g":4,"id":"m50","p":"호나우두","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":0,"c":"oelacup","g":3,"id":"m51","p":"요케레스","r":0,"s":"26-2","team":"KSNB","y":0},{"a":0,"c":"oelacup","g":3,"id":"m52","p":"지놀라","r":0,"s":"26-2","team":"모하메드쿠두스","y":0},{"a":0,"c":"oelacup","g":2,"id":"m53","p":"야말","r":0,"s":"26-2","team":"안덤","y":0},{"a":1,"c":"oelacup","g":1,"id":"m54","p":"라이스","r":0,"s":"26-2","team":"KSNB","y":0},{"a":0,"c":"oelacup","g":1,"id":"m55","p":"르 노르망","r":0,"s":"26-2","team":"YSNT","y":0},{"a":0,"c":"oelacup","g":1,"id":"m56","p":"무리치","r":0,"s":"26-2","team":"YSNT","y":0},{"a":0,"c":"oelacup","g":1,"id":"m57","p":"쇨로트","r":0,"s":"26-2","team":"YSNT","y":0},{"a":0,"c":"oelacup","g":1,"id":"m58","p":"에키티케","r":0,"s":"26-2","team":"YSNT","y":0},{"a":3,"c":"oelacup","g":1,"id":"m59","p":"존슨","r":0,"s":"26-2","team":"모하메드쿠두스","y":0},{"a":0,"c":"oelacup","g":1,"id":"m60","p":"토날리","r":0,"s":"26-2","team":"모하메드쿠두스","y":0},{"a":0,"c":"oelacup","g":1,"id":"m61","p":"판데펜","r":0,"s":"26-2","team":"모하메드쿠두스","y":0},{"a":0,"c":"oelacup","g":1,"id":"m62","p":"페드리","r":0,"s":"26-2","team":"안덤","y":0},{"a":2,"c":"oelacup","g":1,"id":"m63","p":"하베르츠","r":0,"s":"26-2","team":"KSNB","y":0},{"a":3,"c":"oelacup","g":1,"id":"m64","p":"해리 케인","r":0,"s":"26-2","team":"모하메드쿠두스","y":0},{"a":3,"c":"oelacup","g":0,"id":"m65","p":"굴리트","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":3,"c":"oelacup","g":0,"id":"m66","p":"하피냐","r":0,"s":"26-2","team":"안덤","y":0},{"a":2,"c":"oelacup","g":0,"id":"m67","p":"마르치넬리","r":0,"s":"26-2","team":"KSNB","y":0},{"a":2,"c":"oelacup","g":0,"id":"m68","p":"이영표","r":0,"s":"26-2","team":"모하메드쿠두스","y":0},{"a":1,"c":"oelacup","g":0,"id":"m69","p":"라울","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":1,"c":"oelacup","g":0,"id":"m70","p":"모드리치","r":0,"s":"26-2","team":"모하메드쿠두스","y":0},{"a":1,"c":"oelacup","g":0,"id":"m71","p":"시메오네","r":0,"s":"26-2","team":"YSNT","y":0},{"a":1,"c":"oelacup","g":0,"id":"m72","p":"알바레스","r":0,"s":"26-2","team":"YSNT","y":0},{"a":1,"c":"oelacup","g":0,"id":"m73","p":"요렌테","r":0,"s":"26-2","team":"YSNT","y":0},{"a":1,"c":"oelacup","g":0,"id":"m74","p":"우도기에","r":0,"s":"26-2","team":"모하메드쿠두스","y":0},{"a":1,"c":"oelacup","g":0,"id":"m75","p":"코케","r":0,"s":"26-2","team":"YSNT","y":0},{"a":0,"c":"oelacup","g":0,"id":"m76","p":"랑글레","r":1,"s":"26-2","team":"YSNT","y":0},{"a":3,"c":"fcl","g":8,"id":"m77","p":"알바레스","r":0,"s":"26-2","team":"dfryy2","y":0},{"a":2,"c":"fcl","g":7,"id":"m78","p":"뎀프시","r":0,"s":"26-2","team":"UAOpp","y":0},{"a":0,"c":"fcl","g":7,"id":"m79","p":"마카이","r":0,"s":"26-2","team":"UAOpp","y":0},{"a":3,"c":"fcl","g":5,"id":"m80","p":"라울","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":7,"c":"fcl","g":5,"id":"m81","p":"산세트","r":0,"s":"26-2","team":"dfryy2","y":0},{"a":2,"c":"fcl","g":5,"id":"m82","p":"토레스","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":2,"c":"fcl","g":4,"id":"m83","p":"칸토나","r":0,"s":"26-2","team":"Namhyuck2","y":0},{"a":0,"c":"fcl","g":3,"id":"m84","p":"융베리","r":0,"s":"26-2","team":"Namhyuck2","y":0},{"a":9,"c":"fcl","g":4,"id":"m85","p":"메시","r":0,"s":"26-2","team":"Namhyuck2","y":0},{"a":0,"c":"fcl","g":2,"id":"m86","p":"메시","r":0,"s":"26-2","team":"디자인못짜는영동","y":0},{"a":0,"c":"fcl","g":2,"id":"m87","p":"메시","r":0,"s":"26-2","team":"dfryy2","y":0},{"a":1,"c":"fcl","g":2,"id":"m89","p":"반페르시","r":0,"s":"26-2","team":"Namhyuck2","y":0},{"a":0,"c":"fcl","g":2,"id":"m90","p":"벨링엄","r":0,"s":"26-2","team":"UAOpp","y":0},{"a":0,"c":"fcl","g":2,"id":"m91","p":"비니시우스","r":0,"s":"26-2","team":"RMA바페","y":0},{"a":0,"c":"fcl","g":2,"id":"m92","p":"해리 케인","r":0,"s":"26-2","team":"TOTSuperSon","y":0},{"a":2,"c":"fcl","g":2,"id":"m93","p":"히샤를리송","r":0,"s":"26-2","team":"TOTSuperSon","y":0},{"a":1,"c":"fcl","g":1,"id":"m94","p":"네드베드","r":0,"s":"26-2","team":"Namhyuck2","y":0},{"a":2,"c":"fcl","g":1,"id":"m95","p":"다케후사","r":0,"s":"26-2","team":"dfryy2","y":0},{"a":0,"c":"fcl","g":1,"id":"m96","p":"델 피에로","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":0,"c":"fcl","g":1,"id":"m97","p":"디아스","r":0,"s":"26-2","team":"Namhyuck2","y":0},{"a":2,"c":"fcl","g":1,"id":"m98","p":"로이스","r":0,"s":"26-2","team":"UAOpp","y":0},{"a":0,"c":"fcl","g":1,"id":"m99","p":"뤼디거","r":0,"s":"26-2","team":"RMA바페","y":0},{"a":3,"c":"fcl","g":1,"id":"m100","p":"리베리","r":0,"s":"26-2","team":"Namhyuck2","y":0},{"a":1,"c":"fcl","g":1,"id":"m101","p":"리베리","r":0,"s":"26-2","team":"dfryy2","y":0},{"a":0,"c":"fcl","g":1,"id":"m102","p":"마스틴투오노","r":0,"s":"26-2","team":"RMA바페","y":0},{"a":0,"c":"fcl","g":1,"id":"m103","p":"마테우스","r":0,"s":"26-2","team":"Namhyuck2","y":0},{"a":0,"c":"fcl","g":1,"id":"m104","p":"마튀이디","r":0,"s":"26-2","team":"UAOpp","y":0},{"a":0,"c":"fcl","g":1,"id":"m105","p":"맥긴","r":0,"s":"26-2","team":"RMA바페","y":0},{"a":6,"c":"fcl","g":1,"id":"m106","p":"맥매너먼","r":0,"s":"26-2","team":"UAOpp","y":0},{"a":0,"c":"fcl","g":1,"id":"m107","p":"바리오스","r":0,"s":"26-2","team":"dfryy2","y":0},{"a":1,"c":"fcl","g":1,"id":"m108","p":"벨링엄","r":0,"s":"26-2","team":"디자인못짜는영동","y":0},{"a":1,"c":"fcl","g":1,"id":"m109","p":"블라호비치","r":0,"s":"26-2","team":"dfryy2","y":0},{"a":1,"c":"fcl","g":1,"id":"m110","p":"소크라테스","r":0,"s":"26-2","team":"UAOpp","y":0},{"a":0,"c":"fcl","g":1,"id":"m111","p":"손흥민","r":0,"s":"26-2","team":"TOTSuperSon","y":0},{"a":1,"c":"fcl","g":1,"id":"m112","p":"음바페","r":0,"s":"26-2","team":"RMA바페","y":0},{"a":0,"c":"fcl","g":1,"id":"m113","p":"이영표","r":0,"s":"26-2","team":"Namhyuck2","y":0},{"a":1,"c":"fcl","g":1,"id":"m114","p":"이청용","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":0,"c":"fcl","g":1,"id":"m115","p":"카카","r":0,"s":"26-2","team":"UAOpp","y":0},{"a":2,"c":"fcl","g":1,"id":"m116","p":"크바라츠헬리아","r":0,"s":"26-2","team":"디자인못짜는영동","y":0},{"a":0,"c":"fcl","g":1,"id":"m117","p":"클루세브스키","r":0,"s":"26-2","team":"TOTSuperSon","y":0},{"a":0,"c":"fcl","g":1,"id":"m118","p":"토레스","r":0,"s":"26-2","team":"UAOpp","y":0},{"a":0,"c":"fcl","g":1,"id":"m119","p":"페드리","r":0,"s":"26-2","team":"dfryy2","y":0},{"a":2,"c":"fcl","g":1,"id":"m120","p":"펠레","r":0,"s":"26-2","team":"UAOpp","y":0},{"a":1,"c":"fcl","g":1,"id":"m121","p":"프로일러","r":0,"s":"26-2","team":"RMA바페","y":0},{"a":0,"c":"fcl","g":1,"id":"m122","p":"호날두","r":0,"s":"26-2","team":"RMA바페","y":0},{"a":4,"c":"fcl","g":0,"id":"m123","p":"굴리트","r":0,"s":"26-2","team":"UAOpp","y":0},{"a":3,"c":"fcl","g":0,"id":"m124","p":"벨링엄","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":3,"c":"fcl","g":0,"id":"m125","p":"일디즈","r":0,"s":"26-2","team":"dfryy2","y":0},{"a":2,"c":"fcl","g":0,"id":"m126","p":"슈타흐","r":0,"s":"26-2","team":"UAOpp","y":0},{"a":2,"c":"fcl","g":0,"id":"m127","p":"호나우두","r":0,"s":"26-2","team":"RMA바페","y":0},{"a":1,"c":"fcl","g":0,"id":"m128","p":"그라벤베르흐","r":0,"s":"26-2","team":"Namhyuck2","y":0},{"a":1,"c":"fcl","g":0,"id":"m129","p":"둠프리스","r":0,"s":"26-2","team":"RMA바페","y":0},{"a":1,"c":"fcl","g":0,"id":"m130","p":"레앙","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":1,"c":"fcl","g":0,"id":"m131","p":"리코","r":0,"s":"26-2","team":"dfryy2","y":0},{"a":1,"c":"fcl","g":0,"id":"m132","p":"마네","r":0,"s":"26-2","team":"UAOpp","y":0},{"a":1,"c":"fcl","g":0,"id":"m133","p":"메시","r":0,"s":"26-2","team":"RMA바페","y":0},{"a":1,"c":"fcl","g":0,"id":"m134","p":"베리발","r":0,"s":"26-2","team":"TOTSuperSon","y":0},{"a":1,"c":"fcl","g":0,"id":"m135","p":"비에이라","r":0,"s":"26-2","team":"디자인못짜는영동","y":0},{"a":1,"c":"fcl","g":0,"id":"m136","p":"아자르","r":0,"s":"26-2","team":"UAOpp","y":0},{"a":1,"c":"fcl","g":0,"id":"m137","p":"암라바트","r":0,"s":"26-2","team":"dfryy2","y":0},{"a":1,"c":"fcl","g":0,"id":"m138","p":"야말","r":0,"s":"26-2","team":"Namhyuck2","y":0},{"a":1,"c":"fcl","g":0,"id":"m139","p":"음바페","r":0,"s":"26-2","team":"Namhyuck2","y":0},{"a":1,"c":"fcl","g":0,"id":"m140","p":"제라드","r":0,"s":"26-2","team":"Namhyuck2","y":0},{"a":1,"c":"fcl","g":0,"id":"m141","p":"지놀라","r":0,"s":"26-2","team":"TOTSuperSon","y":0},{"a":1,"c":"fcl","g":0,"id":"m143","p":"칸토나","r":0,"s":"26-2","team":"UAOpp","y":0},{"a":1,"c":"fcl","g":0,"id":"m144","p":"쿠쿠렐랴","r":0,"s":"26-2","team":"RMA바페","y":0},{"a":1,"c":"fcl","g":0,"id":"m145","p":"테요","r":0,"s":"26-2","team":"RMA바페","y":0},{"a":0,"c":"ktl","g":5,"id":"m146","p":"뎀프시","r":0,"s":"26-2","team":"UAOpp","y":0},{"a":1,"c":"ktl","g":3,"id":"m147","p":"메시","r":0,"s":"26-2","team":"Namhyuck2","y":0},{"a":1,"c":"ktl","g":3,"id":"m148","p":"음바페","r":0,"s":"26-2","team":"Namhyuck2","y":0},{"a":1,"c":"ktl","g":3,"id":"m149","p":"카카","r":0,"s":"26-2","team":"UAOpp","y":0},{"a":0,"c":"ktl","g":2,"id":"m150","p":"델 피에로","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":0,"c":"ktl","g":2,"id":"m151","p":"바리오스","r":0,"s":"26-2","team":"dfryy2","y":0},{"a":0,"c":"ktl","g":2,"id":"m152","p":"산세트","r":0,"s":"26-2","team":"dfryy2","y":0},{"a":0,"c":"ktl","g":2,"id":"m153","p":"융베리","r":0,"s":"26-2","team":"Namhyuck2","y":0},{"a":1,"c":"ktl","g":2,"id":"m154","p":"제라드","r":0,"s":"26-2","team":"Namhyuck2","y":0},{"a":0,"c":"ktl","g":2,"id":"m155","p":"지놀라","r":0,"s":"26-2","team":"TOTSuperSon","y":0},{"a":1,"c":"ktl","g":2,"id":"m156","p":"칸토나","r":0,"s":"26-2","team":"Namhyuck2","y":0},{"a":1,"c":"ktl","g":2,"id":"m157","p":"홀란","r":0,"s":"26-2","team":"레알에알sksjdj","y":0},{"a":0,"c":"ktl","g":1,"id":"m158","p":"다케후사","r":0,"s":"26-2","team":"dfryy2","y":0},{"a":0,"c":"ktl","g":1,"id":"m159","p":"뎀벨레","r":0,"s":"26-2","team":"레알에알sksjdj","y":0},{"a":0,"c":"ktl","g":1,"id":"m160","p":"벨링엄","r":0,"s":"26-2","team":"레알에알sksjdj","y":0},{"a":0,"c":"ktl","g":1,"id":"m161","p":"벨링엄","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":0,"c":"ktl","g":2,"id":"m162","p":"소크라테스","r":0,"s":"26-2","team":"UAOpp","y":0},{"a":0,"c":"ktl","g":1,"id":"m164","p":"슈타흐","r":0,"s":"26-2","team":"UAOpp","y":0},{"a":1,"c":"ktl","g":1,"id":"m165","p":"요케레스","r":0,"s":"26-2","team":"Namhyuck2","y":0},{"a":0,"c":"ktl","g":1,"id":"m166","p":"일디즈","r":0,"s":"26-2","team":"dfryy2","y":0},{"a":1,"c":"ktl","g":1,"id":"m167","p":"쿤데","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":2,"c":"ktl","g":1,"id":"m168","p":"토레스","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":0,"c":"ktl","g":1,"id":"m169","p":"판데펜","r":0,"s":"26-2","team":"TOTSuperSon","y":0},{"a":5,"c":"ktl","g":0,"id":"m170","p":"알바레스","r":0,"s":"26-2","team":"dfryy2","y":0},{"a":3,"c":"ktl","g":0,"id":"m171","p":"벨링엄","r":0,"s":"26-2","team":"Namhyuck2","y":0},{"a":3,"c":"ktl","g":0,"id":"m172","p":"얀 콜러","r":0,"s":"26-2","team":"UAOpp","y":0},{"a":2,"c":"ktl","g":0,"id":"m173","p":"에시앙","r":0,"s":"26-2","team":"레알에알sksjdj","y":0},{"a":2,"c":"ktl","g":0,"id":"m174","p":"지단","r":0,"s":"26-2","team":"레알에알sksjdj","y":0},{"a":2,"c":"ktl","g":0,"id":"m175","p":"해리 케인","r":0,"s":"26-2","team":"TOTSuperSon","y":0},{"a":1,"c":"ktl","g":0,"id":"m176","p":"라울","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":1,"c":"ktl","g":0,"id":"m177","p":"리베리","r":0,"s":"26-2","team":"Namhyuck2","y":0},{"a":1,"c":"ktl","g":0,"id":"m178","p":"맥매너먼","r":0,"s":"26-2","team":"UAOpp","y":0},{"a":1,"c":"ktl","g":0,"id":"m179","p":"반페르시","r":0,"s":"26-2","team":"Namhyuck2","y":0},{"a":1,"c":"ktl","g":0,"id":"m180","p":"벨링엄","r":0,"s":"26-2","team":"UAOpp","y":0},{"a":1,"c":"ktl","g":0,"id":"m181","p":"소크라테스","r":0,"s":"26-2","team":"레알에알sksjdj","y":0},{"a":1,"c":"ktl","g":0,"id":"m182","p":"야말","r":0,"s":"26-2","team":"Namhyuck2","y":0},{"a":1,"c":"ktl","g":0,"id":"m183","p":"이청용","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":1,"c":"ktl","g":0,"id":"m184","p":"히샤를리송","r":0,"s":"26-2","team":"TOTSuperSon","y":0},{"a":0,"c":"kings","g":3,"id":"m185","p":"라울","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":3,"c":"kings","g":3,"id":"m186","p":"벤제마","r":0,"s":"26-2","team":"KSNB","y":0},{"a":0,"c":"kings","g":3,"id":"m187","p":"쇨로트","r":0,"s":"26-2","team":"YSNT","y":0},{"a":1,"c":"kings","g":3,"id":"m188","p":"호날두","r":0,"s":"26-2","team":"KSNB","y":0},{"a":0,"c":"kings","g":1,"id":"m189","p":"그리즈만","r":0,"s":"26-2","team":"YSNT","y":0},{"a":0,"c":"kings","g":1,"id":"m190","p":"다케후사","r":0,"s":"26-2","team":"dfryy2","y":0},{"a":0,"c":"kings","g":1,"id":"m191","p":"더용","r":0,"s":"26-2","team":"안덤","y":0},{"a":0,"c":"kings","g":1,"id":"m192","p":"델 피에로","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":2,"c":"kings","g":1,"id":"m193","p":"루크먼","r":0,"s":"26-2","team":"YSNT","y":0},{"a":0,"c":"kings","g":1,"id":"m194","p":"무리치","r":0,"s":"26-2","team":"YSNT","y":0},{"a":0,"c":"kings","g":1,"id":"m195","p":"베일","r":0,"s":"26-2","team":"KSNB","y":0},{"a":1,"c":"kings","g":1,"id":"m196","p":"알바레스","r":0,"s":"26-2","team":"dfryy2","y":0},{"a":2,"c":"kings","g":1,"id":"m197","p":"이스코","r":0,"s":"26-2","team":"KSNB","y":0},{"a":1,"c":"kings","g":1,"id":"m198","p":"토레스","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":1,"c":"kings","g":1,"id":"m199","p":"페드리","r":0,"s":"26-2","team":"안덤","y":0},{"a":0,"c":"kings","g":1,"id":"m200","p":"페란 토레스","r":0,"s":"26-2","team":"dfryy2","y":0},{"a":0,"c":"kings","g":1,"id":"m201","p":"하피냐","r":0,"s":"26-2","team":"안덤","y":0},{"a":0,"c":"kings","g":1,"id":"m202","p":"히샤를리송","r":0,"s":"26-2","team":"TOTSuperSon","y":0},{"a":3,"c":"kings","g":0,"id":"m203","p":"에키티케","r":0,"s":"26-2","team":"YSNT","y":0},{"a":2,"c":"kings","g":0,"id":"m204","p":"산세트","r":0,"s":"26-2","team":"dfryy2","y":0},{"a":1,"c":"kings","g":0,"id":"m205","p":"벨링엄","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":1,"c":"kings","g":0,"id":"m206","p":"이강인","r":0,"s":"26-2","team":"안덤","y":0},{"a":1,"c":"kings","g":0,"id":"m207","p":"이청용","r":0,"s":"26-2","team":"Ohfc","y":0},{"a":1,"c":"kings","g":0,"id":"m208","p":"크로스","r":0,"s":"26-2","team":"KSNB","y":0},{"a":1,"c":"kings","g":0,"id":"m209","p":"포돌스키","r":0,"s":"26-2","team":"안덤","y":0},{"a":1,"c":"kings","g":0,"id":"m210","p":"해리 케인","r":0,"s":"26-2","team":"TOTSuperSon","y":0}],"regs":[{"body":"① 경기는 각 팀당 2경기씩 홈과 원정을 번갈아 가면서 진행하며, 연장전 및 승부차기 없이 치른다.\n\n② 승점 기준은 승리 시 +3점, 무승부 시 +1점, 패배 시 +0점으로 산정한다.\n\n③ 리그의 절반이 지나기 전까지 모든 참가 팀과 최소 1경기 이상 치러야 한다. 이를 위반할 경우 미이행 경기당 승점 1점을 차감한다.\n\n④ 경기 종료 후에는 반드시 골 및 어시스트 기록 스크린샷을 제출·등록해야 한다.","c":"","ch":"제1장","id":"g0","s":"","title":"리그 운영 방식 및 승점"},{"body":"① KTL 참가는 각 팀의 자유이며, 참가 시 본 리그(FPL)의 규정을 동일하게 적용받는다.\n\n② KTL 은 1·2차전(홈/어웨이) 형태로 치러지며, 원정 다득점 원칙을 우선 적용한다. 1·2차전의  결과가 모두 동점일 경우 연장전 및 승부차기를 진행한다.\n\n③ KTL과 FPL의 출장 정지 징계는 서로에게 영향을 미치지 아니한다.","c":"","ch":"제2장","id":"g1","s":"","title":"컵 대회 특별 규정"},{"body":"① 경기 진행 중 풀 세레머니, 시간 끌기 목적의 볼 돌리기, 득점 리플레이 시청 등의 비매너 플레이는 일절 불허한다.\n\n② 게임 내에서 경기를 이기기 위한 핵과 버그 등의 사용은 일절 불허한다.\n\n③ 그 어떠한 일이 있어도 앞의 ②의 규정을 어긴 경기가 아니라면 재경기는 불허한다.\n\n④ 재경기를 위한 부정행위 등은 일절 불허한다.\n\n⑤ '제3장'의 규정을 어기는 일이 생긴다면 '제5장'을 따른다.","c":"","ch":"제3장","id":"g2","s":"","title":"비매너 플레이 금지"},{"body":"① 경기 중 레드카드를 받은 선수는 다음 1경기에 출전할 수 없다. (레드카드는 옐로카드 2장으로 간주)\n\n② 옐로카드는 누적 3장 달성 시 1경기, 누적 5장 달성 시 2경기 출장 금지 처분을 받는다. 5장 누적 시 경고 카운트는 초기화된다.\n\n③ 레드카드로 인해 1경기 출장 금지 징계를 이행한 후, 복귀 경기에서 옐로카드를 받으면 그 다음 경기에 연속 출장 금지 처리된다.\n\n④ 오직 해당 대회 내에서만 이 규정의 내용이 적용되며, 다른 대회로 출전 정지 등의 이월은 일절 금한다.","c":"","ch":"제4장","id":"g3","s":"","title":"경고 및 퇴장 징계"},{"body":"① 본 규정집의 모든 조항 중 하나라도 위반할 경우 사안에 따라 최소 '승점 삭감'부터 최대 '퇴출' 처분을 받는다.","c":"","ch":"제5장","id":"g4","s":"","title":"규정 위반 시 제재"},{"body":"① 본 조항은 리그 참가 팀들의 차기 시즌 FECL(Football E-sport Champions League), FEL(Football e-sport Elite League) 및 Super-Cup의 참가 자격과 승계 절차를 정함을 목적으로 한다.","c":"","ch":"제6장","id":"g5","s":"","title":"대회 참가 자격 및 참가권 승계 적용 범위"},{"body":"① 차기 시즌 FECL에는 다음 각 호의 자격에 따라 총 4팀이 참가한다.\n\n1. 전 시즌 FPL 1위 팀\n\n2. 전 시즌 FECL 우승 팀\n\n3. 전 시즌 FEL 우승 팀\n\n4. 전 시즌 KTL 우승 팀","c":"","ch":"제7장","id":"g6","s":"","title":"FECL(Football E-sport Champions League) 참가 자격"},{"body":"① 차기 시즌 FEL(Football e-sport Elite League)에는 다음 각 호의 자격에 따라 총 4팀이 참가한다.\n\n전 시즌 FPL 2위 팀\n\n전 시즌 FPL 3위 팀\n\n전 시즌 FPL 4위 팀\n\n전 시즌 FPL 5위 팀","c":"","ch":"제8장","id":"g7","s":"","title":"FEL(Football e-sport Elite League) 참가 자격"},{"body":"① 제7조 및 제8조의 자격은 독립하여 발생하나, 한 팀이 얻을 수 있는 상위 대회 참가권은 1개로 한정하며 FECL와 FEL에 동시 참가할 수 없다.\n\n② 제7조에 따른 FECL 참가 자격이 중복될 경우, 아직 FECL 자격을 얻지 못한 팀 중 전 시즌 리그 최종 순위가 높은 순서대로 FECL 참가권을 승계한다.\n\n③ 제8조에 따른 FEL 참가 자격 팀이 FECL 진출권을 획득한 경우, 해당 FEL 참가권은 FECL 및 FEL 자격이 모두 없는 팀 중 리그 순위가 가장 높은 팀에게 순차 승계한다. (5위 이하 팀 포함)\n\n④ 모든 승계 절차는 FECL 4팀 및 FEL 4팀이 확정될 때까지 연쇄 및 반복 적용한다.","c":"","ch":"제9장","id":"g8","s":"","title":"참가권의 중복 및 승계 원칙"},{"body":"① 전 시즌 FECL 및 FEL 우승 팀은 리그 순위나 리그컵 성적과 무관하게 차기 시즌 FECL 참가 자격을 갖는다.\n\n② 리그컵 우승 팀은 차기 시즌 FECL 참가 자격을 얻는다. 단, 리그컵 준우승 이하 팀에게는 성적만을 이유로 FECL/FEL 참가권을 부여하지 아니한다.","c":"","ch":"제10장","id":"g9","s":"","title":"우승팀 특전 및 리그컵 참가권 승계"},{"body":"① 차기 시즌 개막 전 개최하는 이벤트성 대회인 슈퍼컵은 전 시즌 FPL 우승 팀과 KTL 우승 팀이 참가한다.\n\n② 슈퍼컵 참가 자격은 FECL/FEL 참가권과 별개의 것으로 하며 승계 대상이 되지 아니한다.","c":"","ch":"제11장","id":"g10","s":"","title":"슈퍼컵(Super-Cup) 참가 자격"},{"body":"① 승계 절차를 거쳐 9개 팀 중 최종 챔스 4팀, 유로파 4팀을 확정하며, 나머지 팀들은 상위 대회에 참가하지 못한다.\n\n② 공식적으로 확정된 전 시즌 리그 최종 순위를 기준으로 모든 승계 및 자격을 확정하며, 운영 주체가 이를 공표하여 최종 확정한다.","c":"","ch":"제12장","id":"g11","s":"","title":"최종 참가 팀의 확정"},{"body":"FPL 상위 3팀, OELA-cup 우승팀, FCL 상위 3팀, KTL 우승팀","c":"kings","ch":"제1장","id":"r_kings","s":"26-2","title":"참가 규정"},{"body":"전 시즌 FPL 우승팀, OELA-cup 우승팀","c":"super","ch":"제1장","id":"r_super","s":"26-1","title":"참가 규정"}],"seasons":["23-24","24-25","25-26","26-1","26-2"],"teams":[]};let STATIC=false;
+const PH='f5cad187782e6e5681591926d62be6466a90326c40c5f5e50e0e166d03165a6a';
+let S={org:{names:[]},seasons:[],comps:[],teams:[],matches:[],recs:[],regs:[]},V={c:'',s:'',rc:'',rs:'',t:'g',gc:'',gs:'',ac:'',as:''},ref=null,ready=false,unlocked=false,opened=false,CF=null;
+const KIND={league:'리그',cup:'컵대회',event:'이벤트'},RF={g:'득점',a:'어시스트',y:'옐로카드',r:'레드카드'},RO=['32강','16강','8강','4강','3·4위전','결승'];
+const DEF='순위는 승점(승 3점, 무 1점, 패 0점), 득실차, 다득점, 팀 이름 순으로 정렬됩니다.';
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const si=s=>S.seasons.indexOf(s),last=()=>S.seasons[S.seasons.length-1]||'',curS=()=>S.org.season||last();
+const act=(c,s)=>si(c.since)<=si(s)&&(!c.until||si(s)<=si(c.until));
+function nm(o,s){const a=(o.names||[]).slice().sort((x,y)=>si(x.from)-si(y.from));const at=si(s||curS());let r=a[0]?a[0].name:'(이름 없음)';a.forEach(n=>{if(si(n.from)<=at)r=n.name});return r}
+const chain=o=>(o.names||[]).slice().sort((x,y)=>si(x.from)-si(y.from)).map(n=>`${E(n.name)}<span class="mu">(${E(n.from)}~)</span>`).join(' → ');
+const tgt=w=>w==='org'?S.org:S.comps.find(c=>c.id===w);
+const sel=(id,a,cur,ex='')=>`<select id="${id}" ${ex}>`+a.map(([v,l])=>`<option value="${E(v)}"${v===cur?' selected':''}>${E(l)}</option>`).join('')+'</select>';
+const sOpt=()=>S.seasons.map(s=>[s,s+'시즌']),tOpt=()=>S.teams.map(t=>[t,t]),cOpt=()=>S.comps.map(c=>[c.id,nm(c)]);
+function toast(m,bad){const t=$('toast');t.textContent=m;t.style.display='block';t.style.background=bad?'var(--r)':'var(--ac)';clearTimeout(toast.t);toast.t=setTimeout(()=>{t.style.display='none'},3500)}
+function dlg(){const d=$('dlg');d.style.display=CF?'flex':'none';d.innerHTML=CF?`<div class="card"><p>${E(CF.m)}</p><div class="row"><button class="a" onclick="const f=CF.f;CF=null;dlg();f()">확인</button><button class="a o" onclick="CF=null;dlg()">취소</button></div></div>`:''}
+function cf(m,f){CF={m,f};dlg()}
+function save(){if(ref)ref.set(S).then(()=>toast('저장되었습니다.')).catch(e=>toast('저장 실패: '+(e.message||e.code||'권한을 확인해 주세요'),1));else toast('미리보기 모드라 저장되지 않습니다.',1);render()}
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function unlock(){let ok=false;try{ok=(await sha($v('pw')))===PH}catch(e){}if(ok){unlocked=true;render();if(ref&&!canEdit)toast('이 계정은 편집 권한이 없어 변경 내용이 저장되지 않을 수 있어요.',1)}else toast('비밀번호가 올바르지 않습니다.',1)}
+let canEdit=false;
+/* ---------- 공개 화면 ---------- */
+function standings(L){const m={},g=t=>m[t]||(m[t]={t,p:0,w:0,d:0,l:0,gf:0,ga:0});
+L.filter(x=>!x.r&&x.hg!=null&&x.ag!=null).forEach(x=>{const h=g(x.h),a=g(x.a);h.p++;a.p++;h.gf+=x.hg;h.ga+=x.ag;a.gf+=x.ag;a.ga+=x.hg;if(x.hg>x.ag){h.w++;a.l++}else if(x.hg<x.ag){a.w++;h.l++}else{h.d++;a.d++}});
+return Object.values(m).map(r=>({...r,gd:r.gf-r.ga,pt:r.w*3+r.d})).sort((a,b)=>b.pt-a.pt||b.gd-a.gd||b.gf-a.gf||a.t.localeCompare(b.t))}
+function table(L){const r=standings(L);return r.length?'<div class="sc"><table><tr><th>#</th><th class="l">팀</th><th>경기</th><th>승</th><th>무</th><th>패</th><th>득</th><th>실</th><th>득실</th><th>승점</th></tr>'+r.map((x,i)=>`<tr><td>${i+1}</td><td class="l"><b>${E(x.t)}</b></td><td>${x.p}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td>${x.gf}</td><td>${x.ga}</td><td>${x.gd>0?'+':''}${x.gd}</td><td><b>${x.pt}</b></td></tr>`).join('')+`</table></div><p class="mu" style="font-size:12px">${DEF}</p>`:'<div class="empty">순위를 계산할 경기 결과가 없습니다.</div>'}
+function bracket(L){const R=L.filter(x=>x.r),rs=[...new Set(R.map(x=>x.r))].sort((a,b)=>(RO.indexOf(a)<0?99:RO.indexOf(a))-(RO.indexOf(b)<0?99:RO.indexOf(b)));
+return R.length?'<div class="br">'+rs.map(r=>`<div class="col"><h3>${E(r)}</h3>`+R.filter(x=>x.r===r).map(x=>`<div class="bm"><div><span>${E(x.h)}</span><b>${x.hg==null?'-':x.hg}</b></div><div><span>${E(x.a)}</span><b>${x.ag==null?'-':x.ag}</b></div></div>`).join('')+'</div>').join('')+'</div>':'<div class="empty">대진표가 없습니다.</div>'}
+function results(L){return[...L].sort((a,b)=>(b.d||'').localeCompare(a.d||'')).map(x=>`<div style="border-bottom:1px solid var(--ln);padding:6px 0"><div class="mu" style="font-size:12px">${E(x.d)} ${E(x.r)}</div><div class="m"><span class="t">${E(x.h)}</span><b>${x.hg==null?'예정':x.hg+' : '+x.ag}</b><span class="t" style="text-align:left">${E(x.a)}</span></div></div>`).join('')}
+function cards(){const cur=curS(),k=c=>`<div class="card k${act(c,cur)?'':' off'}" onclick="V.c='${E(c.id)}';V.s='';render();$('det')&&$('det').scrollIntoView()"><span class="bd">${E(c.code||'')}</span>${c.tag?`<span class="bd">${E(c.tag)}</span>`:''}<h3 style="margin-top:6px">${E(nm(c,cur))}</h3><div class="mu" style="font-size:13px">${KIND[c.kind]||''} · ${E(c.since)}${c.until?'~'+E(c.until):'~'}</div><p style="font-size:14px">${E(c.desc)}</p></div>`;
+const A=S.comps.filter(c=>act(c,cur)),B=S.comps.filter(c=>!act(c,cur));
+return S.comps.length?`<div class="g">${A.map(k).join('')}</div>`+(B.length?`<h4 class="mu">종료 · 예정 대회</h4><div class="g">${B.map(k).join('')}</div>`:''):'<div class="empty">등록된 대회가 없습니다.</div>'}
+function detail(){const c=S.comps.find(x=>x.id===V.c);if(!c)return'';const ss=S.seasons.filter(s=>act(c,s));if(!ss.includes(V.s))V.s=ss.includes(curS())?curS():ss[ss.length-1]||'';
+const L=S.matches.filter(m=>m.c===c.id&&m.s===V.s);
+return`<div class="card" id="det" style="margin-top:14px"><div class="row sp"><h3 style="margin:0">${E(nm(c,V.s))}</h3><span>${sel('ds',ss.map(s=>[s,s+'시즌']),V.s,'onchange="V.s=this.value;render()"')} <button class="x" onclick="V.c='';render()">✕</button></span></div><div class="mu" style="font-size:13px">${chain(c)}</div><p>${E(c.desc)}</p>`+(c.kind==='league'?table(L):c.kind==='cup'?bracket(L):'')+(L.length&&c.kind!=='event'?'<h4>경기 결과</h4>'+results(L):'')+'</div>'}
+function recs(){const m={};S.recs.filter(x=>(!V.rc||x.c===V.rc)&&(!V.rs||x.s===V.rs)).forEach(x=>{const k=x.p+'|'+x.team;m[k]=m[k]||{p:x.p,t:x.team,g:0,a:0,y:0,r:0};['g','a','y','r'].forEach(q=>m[k][q]+=+x[q]||0)});return Object.values(m)}
+function recSec(){const k=V.t,r=recs().filter(x=>x[k]>0).sort((a,b)=>b[k]-a[k]||a.p.localeCompare(b.p));
+return`<div class="row">${sel('rc',[['','전체 대회'],...cOpt()],V.rc,'onchange="V.rc=this.value;render()"')}${sel('rs',[['','전체 시즌'],...sOpt()],V.rs,'onchange="V.rs=this.value;render()"')}</div><div class="tabs">${Object.entries(RF).map(([q,l])=>`<button class="${k===q?'on':''}" onclick="V.t='${q}';render()">${l}</button>`).join('')}</div>`+
+(r.length?`<div class="card sc"><table><tr><th>#</th><th class="l">선수</th><th class="l">팀</th><th>${RF[k]}</th></tr>`+r.map((x,i)=>`<tr><td>${i+1}</td><td class="l"><b>${E(x.p)}</b></td><td class="l mu">${E(x.t)}</td><td><b>${x[k]}</b></td></tr>`).join('')+'</table></div>':'<div class="empty">등록된 기록이 없습니다.</div>')}
+function regSec(){const f=S.regs.filter(x=>(!V.gc||!x.c||x.c===V.gc)&&(!V.gs||!x.s||x.s===V.gs));const c=id=>{const o=S.comps.find(x=>x.id===id);return o?nm(o):'공통'};
+return`<div class="row">${sel('gc',[['','전체 대회'],...cOpt()],V.gc,'onchange="V.gc=this.value;render()"')}${sel('gs',[['','전체 시즌'],...sOpt()],V.gs,'onchange="V.gs=this.value;render()"')}</div>`+
+(f.length?f.map(x=>`<details class="card"><summary><b>${E(x.ch)}</b> ${E(x.title)} <span class="mu">· ${E(c(x.c))} ${E(x.s)}</span></summary><p style="white-space:pre-wrap">${E(x.body)}</p></details>`).join(''):'<div class="empty">등록된 규정이 없습니다.</div>')}
+const sec=(id,n,sm,t,b)=>`<section${id?` id="${id}"`:''}><div class="sh"><i>${n}</i><div><small>${sm}</small><h2>${t}</h2></div></div>${b}</section>`;
+function page(){const o=S.org,ab=o.abbr||nm(o);
+return`<header><a class="lg" href="#home"><i>${E((ab||'O')[0])}</i><span><b>${E(ab)}</b><small>${E(o.full)}</small></span></a><nav><a href="#home">HOME</a><a href="#records">RECORDS</a><a href="#regulations">REGULATIONS</a>${STATIC?'':'<button onclick="opened=true;render()">ADMIN</button>'}</nav></header>
+<main><section id="home" class="hero"><div class="eb">OFFICIAL COMPETITIONS &amp; RECORDS</div><h1>${E(o.title||o.full||ab)}</h1><span class="bd">${E(curS())} SEASON</span><p style="max-width:560px">${E(o.desc)}</p><div class="row" style="margin-top:14px"><a class="a" href="#records">선수 기록 보기</a><a class="a o" href="#regulations">공식 규정 보기</a></div></section>`+
+sec('',  '01',E(ab)+' OFFICIAL','Current Competitions',cards()+detail())+sec('records','02','PLAYER STATISTICS','Records',recSec())+sec('regulations','03','OFFICIAL DOCUMENTS','Regulations',regSec())+
+`</main><footer><b>${E(ab)}</b> ${E(o.full)}<br>Official Competition &amp; Records Archive</footer>`}
+/* ---------- 관리자 ---------- */
+const fld=(w,f,l,v,ta)=>`<label>${l}</label>`+(ta?`<textarea rows="3" onchange="setF('${w}','${f}',this.value)">${E(v)}</textarea>`:`<input value="${E(v)}" onchange="setF('${w}','${f}',this.value)">`);
+const ni=(i,f,l,v)=>`<label style="display:inline;margin:0 4px 0 8px">${l}</label><input type="number" min="0" value="${v||0}" style="width:62px" onchange="setR(${i},'${f}',this.value)">`;
+const fs=(l,id,v,p)=>`<label>${l}</label><input id="${id}" value="${E(v)}" ${p?`placeholder="${p}"`:''} style="width:100%">`;
+function nameEd(w,o){return'<label>이름 변경 이력 (적용 시작 시즌)</label>'+(o.names||[]).map((n,i)=>`<div class="row sp"><span>${E(n.from)} → <b>${E(n.name)}</b></span><button class="x" onclick="delName('${w}',${i})">✕</button></div>`).join('')+`<div class="row">${sel('nf'+w,sOpt(),last())}<input id="nn${w}" placeholder="새 이름"><button class="a" onclick="addName('${w}')">추가</button></div>`}
+const lockView=()=>`<div class="card"><h3>관리자 로그인</h3><p class="mu">관리자 비밀번호를 입력해야 사이트 데이터를 수정할 수 있습니다.</p><div class="row"><input id="pw" type="password" placeholder="비밀번호" onkeydown="if(event.key==='Enter')unlock()"><button class="a" onclick="unlock()">로그인</button></div></div>`;
+function admView(){if(!unlocked)return lockView();const o=S.org,L=S.matches.filter(m=>m.c===V.ac&&m.s===V.as);
+return`<div class="row sp"><h2>사이트 관리</h2><button class="a o" onclick="unlocked=false;render()">로그아웃</button></div>
+<div class="card"><h3>사이트 기본 설정</h3>${fs('협회 약칭','sa',o.abbr||'')}${fs('협회 정식명칭','sf',o.full||'')}${fs('홈페이지 제목','st',o.title||'')}<label>현재 시즌</label>${sel('ss',sOpt(),curS())}<label>홈페이지 설명</label><textarea id="sd" rows="2">${E(o.desc||'')}</textarea><div class="row"><button class="a" onclick="saveSet()">설정 저장</button></div>${nameEd('org',o)}</div>
+<div class="card"><h3>대회 관리</h3><div class="row"><input id="cc" placeholder="코드 (예: FPL)" style="width:110px"><input id="cn" placeholder="정식명칭">${sel('ck',Object.entries(KIND),'cup')}${sel('cf',sOpt(),last())}<button class="a" onclick="addComp()">대회 추가</button><button class="a o" onclick="render()">새로고침</button></div>`+
+S.comps.map(c=>`<details class="card"><summary><b>${E(c.code)}</b> ${E(nm(c))}</summary>${fld(c.id,'code','코드',c.code||'')}${nameEd(c.id,c)}<label>종류</label>${sel('k'+c.id,Object.entries(KIND),c.kind,`onchange="setF('${c.id}','kind',this.value)"`)}<label>소속(상위 대회)</label>${sel('p'+c.id,[['','없음'],...S.comps.filter(x=>x.id!==c.id).map(x=>[x.id,nm(x)])],c.parent||'',`onchange="setF('${c.id}','parent',this.value)"`)}<label>시작 / 종료 시즌</label><div class="row">${sel('s'+c.id,sOpt(),c.since,`onchange="setF('${c.id}','since',this.value)"`)}${sel('u'+c.id,[['','진행 중'],...sOpt()],c.until||'',`onchange="setF('${c.id}','until',this.value)"`)}</div>${fld(c.id,'tag','태그 (예: 비공식)',c.tag||'')}${fld(c.id,'held','개최 메모',c.held||'')}${fld(c.id,'desc','설명',c.desc||'',1)}<div class="row"><button class="x" onclick="delComp('${c.id}')">이 대회 삭제</button></div></details>`).join('')+`</div>
+<div class="card"><h3>시즌 관리</h3><div class="mu">${S.seasons.map(E).join(' · ')}</div><div class="row"><input id="sn" placeholder="시즌명 (예: 27-1)"><button class="a" onclick="addSeason()">시즌 추가</button></div></div>
+<div class="card"><h3>선수 기록</h3><div class="row">${sel('rc2',cOpt(),'')}${sel('rs2',sOpt(),curS())}</div><div class="row"><input id="rp" placeholder="선수"><input id="rt" placeholder="팀"></div><div class="row"><input id="rg" type="number" min="0" placeholder="득점" style="width:80px"><input id="ra" type="number" min="0" placeholder="어시스트" style="width:90px"><input id="ry" type="number" min="0" placeholder="옐로" style="width:70px"><input id="rr" type="number" min="0" placeholder="레드" style="width:70px"></div><div class="row"><button class="a" onclick="addRec()">기록 저장</button><button class="a o" onclick="clr(['rp','rt','rg','ra','ry','rr'])">입력 초기화</button></div><div class="mu" style="font-size:12px">같은 대회·시즌·선수·팀이면 값이 덮어써집니다.</div>`+
+(()=>{const cn=c=>{const o=S.comps.find(z=>z.id===c);return o?nm(o):''},L=S.recs.map((x,i)=>[x,i]).filter(([x])=>(!V.fc||x.c===V.fc)&&(!V.fs||x.s===V.fs)&&(!V.fq||(x.p+' '+x.team).includes(V.fq)));
+return`<h4>기록 수정</h4><div class="row">${sel('fc',[['','전체 대회'],...cOpt()],V.fc||'','onchange="V.fc=this.value;render()"')}${sel('fs',[['','전체 시즌'],...sOpt()],V.fs||'','onchange="V.fs=this.value;render()"')}<input id="fq" value="${E(V.fq||'')}" placeholder="선수·팀 검색" onchange="V.fq=this.value;render()"></div>`+L.slice(0,50).map(([x,i])=>`<div class="card" style="padding:8px"><div class="row sp"><span class="mu" style="font-size:12px">${E(cn(x.c))} · ${E(x.s)}</span><button class="x" onclick="delRec(${i})">✕</button></div><div class="row"><input value="${E(x.p)}" style="width:130px" onchange="setR(${i},'p',this.value)"><input value="${E(x.team)}" style="width:130px" onchange="setR(${i},'team',this.value)"></div><div class="row">${ni(i,'g','득점',x.g)}${ni(i,'a','어시',x.a)}${ni(i,'y','옐로',x.y)}${ni(i,'r','레드',x.r)}</div></div>`).join('')+(L.length>50?`<div class="mu">${L.length}명 중 50명만 표시합니다. 대회·시즌을 고르거나 검색해서 좁혀 주세요.</div>`:'')})()+`</div>
+<div class="card"><h3>규정 관리</h3><div class="row">${sel('gc2',[['','공통 (전체 대회)'],...cOpt()],'')}${sel('gs2',[['','전체 시즌'],...sOpt()],'')}</div>${fs('장/절','gch','','제1장')}${fs('제목','gti','')}<label>규정 내용</label><textarea id="gbo" rows="5"></textarea><div class="row"><button class="a" onclick="addReg()">규정 저장</button><button class="a o" onclick="clr(['gch','gti','gbo'])">입력 초기화</button></div>`+
+S.regs.map((x,i)=>`<div class="row sp mu"><span>${E(x.ch)} ${E(x.title)} · ${E(x.s)}</span><button class="x" onclick="S.regs.splice(${i},1);save()">✕</button></div>`).join('')+`</div>
+<div class="card"><h3>팀 · 경기 (순위표·대진표용)</h3><div class="row"><input id="tn" placeholder="팀 이름"><button class="a" onclick="addTeam()">팀 추가</button></div>`+S.teams.map((t,i)=>`<span class="bd">${E(t)} <button class="x" style="font-size:12px" onclick="delTeam(${i})">✕</button></span>`).join('')+
+`<div class="row">${sel('ac',[['','대회 선택'],...cOpt()],V.ac,'onchange="V.ac=this.value;render()"')}${sel('as',[['','시즌 선택'],...sOpt()],V.as,'onchange="V.as=this.value;render()"')}</div>`+
+(V.ac&&V.as?`<div class="row"><input type="date" id="md"><input id="mr" list="rl" placeholder="라운드 (컵)" style="width:110px"><datalist id="rl">${RO.map(r=>`<option>${r}`).join('')}</datalist></div><div class="row">${sel('mh',tOpt(),'')}<input id="mhg" type="number" min="0" style="width:56px" placeholder="-"><span>:</span><input id="mag" type="number" min="0" style="width:56px" placeholder="-">${sel('ma',tOpt(),'')}<button class="a" onclick="addMatch()">경기 추가</button></div><div class="mu" style="font-size:12px">점수를 비우면 예정 경기로 등록됩니다.</div>`+
+S.matches.map((x,i)=>x.c===V.ac&&x.s===V.as?`<div class="row sp"><span>${E(x.r)} ${E(x.h)}</span><span><input type="number" style="width:50px" value="${x.hg==null?'':x.hg}" onchange="setM(${i},'hg',this.value)"> : <input type="number" style="width:50px" value="${x.ag==null?'':x.ag}" onchange="setM(${i},'ag',this.value)"></span><span>${E(x.a)}</span><button class="x" onclick="S.matches.splice(${i},1);save()">✕</button></div>`:'').join(''):'')+'</div>'}
+/* ---------- 동작 ---------- */
+function setF(w,f,v){const o=tgt(w);if(o){o[f]=v;save()}}
+function saveSet(){Object.assign(S.org,{abbr:$v('sa').trim(),full:$v('sf').trim(),title:$v('st').trim(),season:$v('ss'),desc:$v('sd').trim()});save()}
+function addName(w){const n=$v('nn'+w).trim();if(!n)return toast('새 이름을 입력해 주세요.',1);const o=tgt(w);o.names=(o.names||[]).concat({from:$v('nf'+w),name:n});save()}
+function delName(w,i){const o=tgt(w),f=()=>{o.names.splice(i,1);save()};if(o.names.length>1)f();else cf('마지막 이름을 지울까요?',f)}
+function addSeason(){const s=$v('sn').trim();if(s&&!S.seasons.includes(s)){S.seasons.push(s);save()}}
+function addComp(){const n=$v('cn').trim();if(!n)return toast('정식명칭을 입력해 주세요.',1);const id=rid();S.comps.push({id,code:$v('cc').trim(),kind:$v('ck'),parent:'',since:$v('cf'),until:'',tag:'',held:'',desc:'',names:[{from:$v('cf'),name:n}]});save()}
+function delComp(id){cf('이 대회와 모든 경기·기록·규정을 삭제할까요?',()=>{S.matches=S.matches.filter(m=>m.c!==id);S.recs=S.recs.filter(m=>m.c!==id);S.regs=S.regs.filter(m=>m.c!==id);S.comps=S.comps.filter(c=>c.id!==id);S.comps.forEach(c=>{if(c.parent===id)c.parent=''});save()})}
+function addTeam(){const n=$v('tn').trim();if(n&&!S.teams.includes(n)){S.teams.push(n);save()}}
+function delTeam(i){cf('팀을 삭제할까요? (기존 경기 기록은 유지됩니다)',()=>{S.teams.splice(i,1);save()})}
+function addMatch(){const h=$v('mh'),a=$v('ma');if(!h||!a||h===a)return toast('두 팀을 확인해 주세요.',1);const g=$v('mhg'),b=$v('mag');S.matches.push({id:rid(),c:V.ac,s:V.as,d:$v('md'),r:$v('mr').trim(),h,a,hg:g===''?null:+g,ag:b===''?null:+b});save()}
+function setM(i,f,v){S.matches[i][f]=v===''?null:+v;save()}
+function addRec(){const c=$v('rc2'),s=$v('rs2'),p=$v('rp').trim(),t=$v('rt').trim();if(!c||!s||!p)return toast('대회·시즌·선수를 입력해 주세요.',1);const v={c,s,p,team:t,g:+$v('rg')||0,a:+$v('ra')||0,y:+$v('ry')||0,r:+$v('rr')||0},i=S.recs.findIndex(x=>x.c===c&&x.s===s&&x.p===p&&x.team===t);if(i>=0)S.recs[i]={...S.recs[i],...v};else S.recs.push({id:rid(),...v});save()}
+function addReg(){const c=$v('gc2'),s=$v('gs2'),ch=$v('gch').trim(),title=$v('gti').trim(),body=$v('gbo').trim();if(!title||!body)return toast('제목과 내용을 입력해 주세요.',1);S.regs.push({id:rid(),c,s,ch,title,body});save()}
+function clr(a){a.forEach(i=>{$(i).value=''})}
+function setR(i,f,v){const x=S.recs[i];if('gary'.includes(f)&&f.length===1)x[f]=Math.max(0,+v||0);else{v=v.trim();if(f==='p'&&!v)return toast('선수 이름을 비울 수 없습니다.',1);x[f]=v;const j=S.recs.findIndex((y,k)=>k!==i&&y.c===x.c&&y.s===x.s&&y.p===x.p&&y.team===x.team);if(j>=0){['g','a','y','r'].forEach(q=>{S.recs[j][q]=(+S.recs[j][q]||0)+(+x[q]||0)});S.recs.splice(i,1);toast('같은 선수 기록이 있어 합쳤습니다.')}}save()}
+function delRec(i){cf('이 기록을 삭제할까요?',()=>{S.recs.splice(i,1);save()})}
+function render(){const y=scrollY,ay=$('adm').scrollTop;$('app').innerHTML=page();const a=$('adm');a.style.display=opened?'block':'none';
+a.innerHTML=opened?`<div class="in"><div class="row sp"><span></span><button class="x" style="font-size:22px" onclick="opened=false;render()">×</button></div>${admView()}</div>`:'';
+scrollTo(0,y);a.scrollTop=ay;document.title=(S.org.abbr||nm(S.org))+(S.org.full?' — '+S.org.full:'')}
+(async()=>{render();let db=null,user=null;try{db=await claude.use('db');user=await claude.use('user')}catch(e){}
+const fin=()=>{ready=true;render();const h=location.hash.slice(1);if(h&&$(h))$(h).scrollIntoView()};
+if(db){canEdit=!!(await user?.canEdit());ref=db.doc('league/state');const to=setTimeout(fin,10000);
+ref.onSnapshot(s=>{clearTimeout(to);const d=s.exists?s.data():{};S={org:{names:[]},seasons:[],comps:[],teams:[],matches:[],recs:[],regs:[],...d};S.org=S.org||{names:[]};if(ready)render();else fin()},()=>fin())}
+else{S={org:{names:[]},seasons:[],comps:[],teams:[],matches:[],recs:[],regs:[],...SNAP};STATIC=true;canEdit=false;fin()}})();
+</script></body></html>
